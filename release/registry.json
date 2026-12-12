@@ -1,0 +1,65 @@
+{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T16:32:03+00:00",
+      "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:c34ecb24245f211a",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2: thêm luật priority P1/P2/P3, luật escalate và ví dụ vào prompt; hạ temperature 0.2 -> 0.1 để sửa điểm yếu priority/escalate của v1",
+      "created_at": "2026-12-12T16:32:19+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:15ae2aa7d7c2a7fc",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Tăng độ sáng tạo cho phần summary gửi khách",
+      "created_at": "2026-12-12T16:32:38+00:00",
+      "langfuse_version": 3
+    }
+  ],
+  "labels": {
+    "production": 2
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T16:32:04+00:00",
+      "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T16:32:26+00:00",
+      "reason": "promoted by rel-ba9f363869"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T16:32:47+00:00",
+      "reason": "override emergency-promotion-v1: Sales yêu cầu lên ngay trong tối nay; chấp nhận rủi ro tạm thời, sẽ rollback nếu regression (INC-2603)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T16:32:54+00:00",
+      "reason": "rollback: Hotfix v3 làm score giảm 20 điểm và json_valid 85%; quay về v2 (INC-2604)"
+    }
+  ]
+}
